@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тимур & Ксения</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #ffffff;
+    color: #111;
+    text-align: center;
+}
+
+.container {
+    padding: 40px 20px;
+    max-width: 650px;
+    margin: auto;
+    animation: fadeIn 1.5s ease;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.date {
+    font-size: 18px;
+    opacity: 0.6;
+    margin-bottom: 30px;
+}
+
+.timer {
+    font-size: 20px;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+.block {
+    margin-bottom: 50px;
+}
+
+.timeline div {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+button {
+    background: #111;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 14px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #333;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    font-size: 14px;
+}
+
+img {
+    width: 100%;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.fade {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 1s forwards;
+}
+
+.fade:nth-child(2){ animation-delay: 0.3s; }
+.fade:nth-child(3){ animation-delay: 0.6s; }
+.fade:nth-child(4){ animation-delay: 0.9s; }
+
+[club66008961|@keyframes] fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+[club66008961|@keyframes] fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="fade">Тимур & Ксения</h1>
+    <div class="date fade">18 июня 2026</div>
+
+    <div class="timer fade" id="timer"></div>
+
+    <div class="block fade">
+        <img src="https://via.placeholder.com/600x400">
+    </div>
+
+    <div class="block fade">
+        <h2>Место</h2>
+        <p>
+        Московская область
+
+        Одинцовский район
+
+        пос. ВНИИССОК
+
+        ул. Липовая, 3А
+        </p>
+
+        <a href="https://yandex.ru/maps/?text=ВНИИССОК Липовая 3А" target="_blank">
+            <button>Открыть карту</button>
+        </a>
+    </div>
+
+    <div class="block fade">
+        <h2>Программа дня</h2>
+        <div class="timeline">
+            <div>15:00 — сбор гостей</div>
+            <div>16:00 — церемония</div>
+            <div>17:00 — банкет</div>
+            <div>22:00 — завершение</div>
+        </div>
+    </div>
+
+    <div class="block fade">
+        <h2>Подтверждение</h2>
+
+        <form action="https://formspree.io/f/yourcode" method="POST">
+            <input type="text" name="name" placeholder="Ваше имя" required>
+
+            <select name="status">
+                <option value="Приду">Приду</option>
+                <option value="Не смогу">Не смогу</option>
+            </select>
+
+            <button type="submit">Отправить</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+const weddingDate = new Date("June 18, 2026 15:00:00").getTime();
+
+const timer = document.getElementById("timer");
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const diff = weddingDate - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+    timer.innerHTML = `До свадьбы: ${days} дн ${hours} ч ${minutes} мин`;
+}, 1000);
+</script>
+
+</body>
+</html>
